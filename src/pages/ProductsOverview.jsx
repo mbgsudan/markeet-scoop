@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { motion } from 'framer-motion';
 import ProductCard from '@/components/ProductCard';
-import { 
+import {
   Library, Target, PieChart, BarChart2, Users, Tag, Shield, FileText
 } from 'lucide-react';
 
@@ -37,24 +37,24 @@ const ProductsOverview = () => {
         <title>{language === 'en' ? 'Our Products' : 'منتجاتنا'} - Markeet Scope</title>
       </Helmet>
 
-      <div className="min-h-screen bg-[#071421] py-32 font-arabic">
+      <div className="min-h-screen bg-background py-32 font-arabic">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-20">
-             <motion.h1 
-               initial={{ opacity: 0, y: -20 }}
-               animate={{ opacity: 1, y: 0 }}
-               className="text-4xl lg:text-5xl font-bold text-white mb-6"
-             >
-               {language === 'en' ? 'Comprehensive Intelligence Suite' : 'مجموعة الذكاء الشاملة'}
-             </motion.h1>
-             <motion.p 
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               transition={{ delay: 0.2 }}
-               className="text-xl text-gray-400 max-w-2xl mx-auto"
-             >
-               {language === 'en' ? 'Everything you need to master the Sudanese market.' : 'كل ما تحتاجه للسيطرة على السوق السوداني.'}
-             </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-4xl lg:text-5xl font-bold text-foreground mb-6"
+            >
+              {language === 'en' ? 'Comprehensive Intelligence Suite' : 'مجموعة الذكاء الشاملة'}
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="text-xl text-muted-foreground max-w-2xl mx-auto"
+            >
+              {language === 'en' ? 'Everything you need to master the Sudanese market.' : 'كل ما تحتاجه للسيطرة على السوق السوداني.'}
+            </motion.p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

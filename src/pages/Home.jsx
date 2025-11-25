@@ -103,11 +103,11 @@ const Home = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="min-h-[90vh] pt-32 pb-20 bg-[#071421] relative overflow-hidden flex items-center">
+      <section className="min-h-[90vh] pt-32 pb-20 bg-background relative overflow-hidden flex items-center">
         {/* Background Effects */}
         <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5 mix-blend-overlay pointer-events-none"></div>
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#3EC7E0]/10 blur-[120px] rounded-full -z-10"></div>
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#2EA3F2]/10 blur-[100px] rounded-full -z-10"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full -z-10"></div>
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/10 blur-[100px] rounded-full -z-10"></div>
 
         <div className="container-width relative z-10">
           <div className="text-center max-w-5xl mx-auto relative">
@@ -115,7 +115,7 @@ const Home = () => {
             {/* Animated Bubbles */}
             <div className="hidden lg:block">
               <motion.div
-                className="absolute -left-20 top-10 bg-[#0F2439]/80 backdrop-blur-md border border-[#3EC7E0]/30 rounded-full px-6 py-3 text-[#3EC7E0] font-bold shadow-lg animate-float-slow"
+                className="absolute -left-20 top-10 bg-card/80 backdrop-blur-md border border-primary/30 rounded-full px-6 py-3 text-primary font-bold shadow-lg animate-float-slow"
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5 }}
@@ -123,7 +123,7 @@ const Home = () => {
                 {t.hero.bubble1}
               </motion.div>
               <motion.div
-                className="absolute -right-10 bottom-20 bg-[#0F2439]/80 backdrop-blur-md border border-[#2EA3F2]/30 rounded-full px-6 py-3 text-[#2EA3F2] font-bold shadow-lg animate-float-medium"
+                className="absolute -right-10 bottom-20 bg-card/80 backdrop-blur-md border border-accent/30 rounded-full px-6 py-3 text-accent font-bold shadow-lg animate-float-medium"
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.7 }}
@@ -131,7 +131,7 @@ const Home = () => {
                 {t.hero.bubble2}
               </motion.div>
               <motion.div
-                className="absolute right-20 -top-10 bg-[#0F2439]/80 backdrop-blur-md border border-purple-500/30 rounded-full px-6 py-3 text-purple-400 font-bold shadow-lg animate-float-slow"
+                className="absolute right-20 -top-10 bg-card/80 backdrop-blur-md border border-purple-500/30 rounded-full px-6 py-3 text-purple-400 font-bold shadow-lg animate-float-slow"
                 initial={{ opacity: 0, y: -50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.9 }}
@@ -143,7 +143,7 @@ const Home = () => {
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl lg:text-7xl font-extrabold text-white mb-8 leading-tight tracking-tight"
+              className="text-4xl lg:text-7xl font-extrabold text-foreground mb-8 leading-tight tracking-tight"
             >
               {t.hero.title}
             </motion.h1>
@@ -152,7 +152,7 @@ const Home = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-xl lg:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed font-light"
+              className="text-xl lg:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed font-light"
             >
               {t.hero.subtitle}
             </motion.p>
@@ -182,8 +182,8 @@ const Home = () => {
               transition={{ delay: 0.5 }}
               className="mt-20 relative mx-auto max-w-5xl"
             >
-              <div className="rounded-2xl overflow-hidden shadow-2xl border border-[#1E3A5F] bg-[#0F2439] aspect-video relative group">
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071421] via-transparent to-transparent opacity-40 z-10 pointer-events-none"></div>
+              <div className="rounded-2xl overflow-hidden shadow-2xl border border-border bg-card aspect-video relative group">
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-40 z-10 pointer-events-none"></div>
                 <img
                   src="https://images.unsplash.com/photo-1551288049-bebda4e38f71"
                   alt="MarketScope Dashboard"
@@ -204,11 +204,11 @@ const Home = () => {
       </section>
 
       {/* Products Section */}
-      <section className="section-padding bg-[#0F2439] relative">
+      <section className="section-padding bg-card relative">
         <div className="container-width">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-5xl font-bold text-white mb-6">{t.products}</h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-[#3EC7E0] to-[#2EA3F2] mx-auto rounded-full"></div>
+            <h2 className="text-3xl lg:text-5xl font-bold text-foreground mb-6">{t.products}</h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"></div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -216,20 +216,20 @@ const Home = () => {
               <Link key={i} to={prod.link} className="h-full">
                 <motion.div
                   whileHover={{ y: -8, scale: 1.01 }}
-                  className="bg-[#071421] p-8 rounded-2xl border border-[#1E3A5F] hover:border-[#3EC7E0] transition-all duration-300 h-full flex flex-col group shadow-lg hover:shadow-[#3EC7E0]/10 relative overflow-hidden"
+                  className="bg-background p-8 rounded-2xl border border-border hover:border-primary transition-all duration-300 h-full flex flex-col group shadow-lg hover:shadow-primary/10 relative overflow-hidden"
                 >
                   {/* Hover Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#3EC7E0]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                  <div className="w-14 h-14 rounded-2xl bg-[#0F2439] border border-[#1E3A5F] flex items-center justify-center mb-6 text-[#3EC7E0] group-hover:bg-[#3EC7E0] group-hover:text-[#071421] transition-all duration-300 relative z-10">
+                  <div className="w-14 h-14 rounded-2xl bg-card border border-border flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 relative z-10">
                     <prod.icon className="w-7 h-7" />
                   </div>
 
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#3EC7E0] transition-colors relative z-10">{prod.title}</h3>
-                  <p className="text-gray-400 mb-8 leading-relaxed flex-grow relative z-10">{prod.desc}</p>
+                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors relative z-10">{prod.title}</h3>
+                  <p className="text-muted-foreground mb-8 leading-relaxed flex-grow relative z-10">{prod.desc}</p>
 
                   <div className="mt-auto relative z-10">
-                    <span className="text-sm font-bold text-[#3EC7E0] flex items-center gap-2 group/btn">
+                    <span className="text-sm font-bold text-primary flex items-center gap-2 group/btn">
                       {t.explore}
                       <ArrowRight className={`w-4 h-4 transition-transform group-hover/btn:translate-x-1 ${language === 'ar' ? 'rotate-180 group-hover/btn:-translate-x-1' : ''}`} />
                     </span>
@@ -242,17 +242,17 @@ const Home = () => {
       </section>
 
       {/* Platform in Action */}
-      <section className="section-padding bg-[#071421] relative">
+      <section className="section-padding bg-background relative">
         <div className="container-width">
           <div className="text-center mb-16">
-            <span className="text-[#3EC7E0] font-bold uppercase tracking-wider text-sm mb-3 block">{language === 'en' ? 'Live Demo' : 'عرض حي'}</span>
-            <h2 className="text-3xl lg:text-5xl font-bold text-white mb-6">{t.video.title}</h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">{t.video.desc}</p>
+            <span className="text-primary font-bold uppercase tracking-wider text-sm mb-3 block">{language === 'en' ? 'Live Demo' : 'عرض حي'}</span>
+            <h2 className="text-3xl lg:text-5xl font-bold text-foreground mb-6">{t.video.title}</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{t.video.desc}</p>
           </div>
 
           <div className="max-w-5xl mx-auto relative">
             <div
-              className="aspect-video bg-[#0F2439] rounded-[2rem] overflow-hidden shadow-2xl border border-[#1E3A5F] group relative cursor-pointer"
+              className="aspect-video bg-card rounded-[2rem] overflow-hidden shadow-2xl border border-border group relative cursor-pointer"
               onClick={() => setIsVideoOpen(true)}
             >
               <img
@@ -263,58 +263,58 @@ const Home = () => {
               <div className="absolute inset-0 bg-black/40"></div>
 
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 rounded-full bg-[#3EC7E0]/90 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_30px_rgba(62,199,224,0.4)]">
-                  <Play className="w-8 h-8 text-[#071421] fill-current ml-1" />
+                <div className="w-24 h-24 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_30px_rgba(62,199,224,0.4)]">
+                  <Play className="w-8 h-8 text-primary-foreground fill-current ml-1" />
                 </div>
               </div>
             </div>
 
             {/* Decorative elements around video */}
-            <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#3EC7E0]/10 rounded-full blur-3xl -z-10"></div>
-            <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-[#2EA3F2]/10 rounded-full blur-3xl -z-10"></div>
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+            <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl -z-10"></div>
           </div>
         </div>
       </section>
 
       {/* Pricing Preview */}
-      <section className="section-padding bg-[#0F2439]">
+      <section className="section-padding bg-card">
         <div className="container-width">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-5xl font-bold text-white mb-4">{t.pricing.title}</h2>
-            <p className="text-gray-400 text-lg">{t.pricing.subtitle}</p>
+            <h2 className="text-3xl lg:text-5xl font-bold text-foreground mb-4">{t.pricing.title}</h2>
+            <p className="text-muted-foreground text-lg">{t.pricing.subtitle}</p>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Basic Plan */}
-            <div className="bg-[#071421] rounded-3xl p-8 border border-[#1E3A5F] hover:border-[#3EC7E0]/50 transition-all duration-300 flex flex-col">
-              <h3 className="text-xl font-bold mb-2 text-white">{t.pricing.plans.basic}</h3>
-              <div className="text-4xl font-bold text-white mb-6">$49<span className="text-sm text-gray-500 font-normal">/mo</span></div>
-              <p className="text-gray-400 text-sm mb-8 h-10">Perfect for individuals just starting out.</p>
-              <ul className="space-y-4 mb-8 text-gray-300 flex-grow">
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> Ads Library Access</li>
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> Content Hub Ideas</li>
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> 1 Competitor Tracking</li>
+            <div className="bg-background rounded-3xl p-8 border border-border hover:border-primary/50 transition-all duration-300 flex flex-col">
+              <h3 className="text-xl font-bold mb-2 text-foreground">{t.pricing.plans.basic}</h3>
+              <div className="text-4xl font-bold text-foreground mb-6">$49<span className="text-sm text-muted-foreground font-normal">/mo</span></div>
+              <p className="text-muted-foreground text-sm mb-8 h-10">Perfect for individuals just starting out.</p>
+              <ul className="space-y-4 mb-8 text-muted-foreground flex-grow">
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> Ads Library Access</li>
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> Content Hub Ideas</li>
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> 1 Competitor Tracking</li>
               </ul>
               <Link to="/signup" className="mt-auto">
-                <button className="btn-secondary w-full bg-[#1E3A5F] text-white border-[#1E3A5F] hover:bg-[#3EC7E0] hover:text-[#071421] text-base">
+                <button className="btn-secondary w-full bg-card text-foreground border-border hover:bg-primary hover:text-primary-foreground text-base">
                   {language === 'en' ? 'Get Basic' : 'احصل على الأساسية'}
                 </button>
               </Link>
             </div>
 
             {/* Pro Plan (Highlighted) */}
-            <div className="bg-[#0F2439] rounded-3xl p-8 border-2 border-[#3EC7E0] shadow-2xl shadow-[#3EC7E0]/10 relative transform lg:-translate-y-4 flex flex-col z-10">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#3EC7E0] to-[#2EA3F2] text-[#071421] px-6 py-1 rounded-full text-sm font-bold shadow-lg">
+            <div className="bg-card rounded-3xl p-8 border-2 border-primary shadow-2xl shadow-primary/10 relative transform lg:-translate-y-4 flex flex-col z-10">
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-accent text-primary-foreground px-6 py-1 rounded-full text-sm font-bold shadow-lg">
                 {language === 'en' ? 'Most Popular' : 'الأكثر طلباً'}
               </div>
-              <h3 className="text-xl font-bold mb-2 text-white">{t.pricing.plans.pro}</h3>
-              <div className="text-4xl font-bold text-[#3EC7E0] mb-6">$149<span className="text-sm text-gray-400 font-normal">/mo</span></div>
-              <p className="text-gray-400 text-sm mb-8 h-10">For growing brands needing deeper insights.</p>
-              <ul className="space-y-4 mb-8 text-gray-300 flex-grow">
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> Everything in Basic</li>
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> 5 Competitors Tracking</li>
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> Price Monitor</li>
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> Standard PDF Reports</li>
+              <h3 className="text-xl font-bold mb-2 text-foreground">{t.pricing.plans.pro}</h3>
+              <div className="text-4xl font-bold text-primary mb-6">$149<span className="text-sm text-muted-foreground font-normal">/mo</span></div>
+              <p className="text-muted-foreground text-sm mb-8 h-10">For growing brands needing deeper insights.</p>
+              <ul className="space-y-4 mb-8 text-muted-foreground flex-grow">
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> Everything in Basic</li>
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> 5 Competitors Tracking</li>
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> Price Monitor</li>
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> Standard PDF Reports</li>
               </ul>
               <Link to="/signup" className="mt-auto">
                 <button className="btn-primary w-full">
@@ -324,18 +324,18 @@ const Home = () => {
             </div>
 
             {/* Business Plan */}
-            <div className="bg-[#071421] rounded-3xl p-8 border border-[#1E3A5F] hover:border-[#3EC7E0]/50 transition-all duration-300 flex flex-col">
-              <h3 className="text-xl font-bold mb-2 text-white">{t.pricing.plans.business}</h3>
-              <div className="text-4xl font-bold text-white mb-6">$299<span className="text-sm text-gray-500 font-normal">/mo</span></div>
-              <p className="text-gray-400 text-sm mb-8 h-10">For agencies managing multiple clients.</p>
-              <ul className="space-y-4 mb-8 text-gray-300 flex-grow">
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> White Label Reports</li>
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> API Access</li>
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> Brand Health Analysis</li>
-                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-[#3EC7E0] shrink-0 mt-0.5" /> Unlimited Influencers</li>
+            <div className="bg-background rounded-3xl p-8 border border-border hover:border-primary/50 transition-all duration-300 flex flex-col">
+              <h3 className="text-xl font-bold mb-2 text-foreground">{t.pricing.plans.business}</h3>
+              <div className="text-4xl font-bold text-foreground mb-6">$299<span className="text-sm text-muted-foreground font-normal">/mo</span></div>
+              <p className="text-muted-foreground text-sm mb-8 h-10">For agencies managing multiple clients.</p>
+              <ul className="space-y-4 mb-8 text-muted-foreground flex-grow">
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> White Label Reports</li>
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> API Access</li>
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> Brand Health Analysis</li>
+                <li className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" /> Unlimited Influencers</li>
               </ul>
               <Link to="/signup" className="mt-auto">
-                <button className="btn-secondary w-full bg-[#1E3A5F] text-white border-[#1E3A5F] hover:bg-[#3EC7E0] hover:text-[#071421] text-base">
+                <button className="btn-secondary w-full bg-card text-foreground border-border hover:bg-primary hover:text-primary-foreground text-base">
                   {language === 'en' ? 'Get Business' : 'احصل على الأعمال'}
                 </button>
               </Link>
@@ -345,17 +345,17 @@ const Home = () => {
       </section>
 
       {/* Daily Briefing */}
-      <section className="section-padding bg-[#071421] border-t border-[#1E3A5F]">
+      <section className="section-padding bg-background border-t border-border">
         <div className="container-width text-center">
-          <div className="max-w-3xl mx-auto bg-gradient-to-br from-[#0F2439] to-[#071421] border border-[#1E3A5F] rounded-[2rem] p-8 lg:p-12 relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#3EC7E0]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+          <div className="max-w-3xl mx-auto bg-gradient-to-br from-card to-background border border-border rounded-[2rem] p-8 lg:p-12 relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
 
             <div className="relative z-10">
-              <div className="w-16 h-16 bg-[#3EC7E0]/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-[#3EC7E0] border border-[#3EC7E0]/20">
+              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-primary border border-primary/20">
                 <Zap className="w-8 h-8" />
               </div>
-              <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">{t.daily}</h2>
-              <p className="text-gray-400 mb-8 leading-relaxed max-w-lg mx-auto">
+              <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-4">{t.daily}</h2>
+              <p className="text-muted-foreground mb-8 leading-relaxed max-w-lg mx-auto">
                 {language === 'en'
                   ? "Get a summary of the most important market moves in Sudan directly to your WhatsApp every morning."
                   : "احصل على ملخص لأهم تحركات السوق في السودان مباشرة عبر الواتساب كل صباح."}
@@ -366,7 +366,7 @@ const Home = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={language === 'en' ? "Enter your email" : "أدخل بريدك الإلكتروني"}
-                  className="h-14 px-6 rounded-xl bg-[#071421] border border-[#1E3A5F] focus:border-[#3EC7E0] outline-none text-white w-full placeholder:text-gray-600"
+                  className="h-14 px-6 rounded-xl bg-background border border-border focus:border-primary outline-none text-foreground w-full placeholder:text-muted-foreground"
                 />
                 <button onClick={handleSubscribe} className="btn-primary w-full sm:w-auto whitespace-nowrap">
                   {language === 'en' ? 'Subscribe Free' : 'اشترك مجاناً'}
@@ -387,10 +387,10 @@ const Home = () => {
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
             onClick={() => setIsVideoOpen(false)}
           >
-            <div className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-[#1E3A5F]" onClick={e => e.stopPropagation()}>
+            <div className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-border" onClick={e => e.stopPropagation()}>
               <button
                 onClick={() => setIsVideoOpen(false)}
-                className="absolute top-4 right-4 z-10 p-2 bg-black/50 rounded-full text-white hover:bg-[#3EC7E0] hover:text-black transition-colors"
+                className="absolute top-4 right-4 z-10 p-2 bg-black/50 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>

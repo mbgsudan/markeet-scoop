@@ -19,9 +19,20 @@ import AuthCallback from '@/pages/AuthCallback.jsx';
 import About from '@/pages/About.jsx';
 import WhySubscribe from '@/pages/WhySubscribe.jsx';
 import UserProfile from '@/pages/UserProfile.jsx';
+
 import ProductsOverview from '@/pages/ProductsOverview.jsx';
-import UserProfile from '@/pages/UserProfile.jsx';
-import ProductsOverview from '@/pages/ProductsOverview.jsx';
+
+// Admin Pages
+import AdminLayout from '@/pages/admin/AdminLayout.jsx';
+import AdminHome from '@/pages/admin/AdminHome.jsx';
+import Users from '@/pages/admin/Users.jsx';
+import Products from '@/pages/admin/Products.jsx';
+import Ads from '@/pages/admin/Ads.jsx';
+import Influencers from '@/pages/admin/Influencers.jsx';
+import Logs from '@/pages/admin/Logs.jsx';
+import Notifications from '@/pages/admin/Notifications.jsx';
+import Automation from '@/pages/admin/Automation.jsx';
+
 import Contact from '@/pages/Contact.jsx';
 import Demo from '@/pages/Demo.jsx';
 import LockScreen from '@/components/LockScreen';
@@ -82,7 +93,7 @@ const AdminRoute = ({ children }) => {
     return <Navigate to="/dashboard" replace />;
   }
 
-  return <DashboardLayout>{children}</DashboardLayout>;
+  return children;
 };
 
 function App() {
@@ -125,7 +136,16 @@ function App() {
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
-            <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
+            <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
+              <Route index element={<AdminHome />} />
+              <Route path="users" element={<Users />} />
+              <Route path="products" element={<Products />} />
+              <Route path="ads" element={<Ads />} />
+              <Route path="influencers" element={<Influencers />} />
+              <Route path="logs" element={<Logs />} />
+              <Route path="notifications" element={<Notifications />} />
+              <Route path="automation" element={<Automation />} />
+            </Route>
 
             {/* Dashboard Modules */}
             <Route path="/dashboard/ads-library" element={<ProtectedRoute><AdsLibraryModule /></ProtectedRoute>} />
